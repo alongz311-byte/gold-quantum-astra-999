@@ -1,5 +1,5 @@
 // GOLD QUANTUM ASTRA 999 - service worker. Caches the app shell only; prices and signals are never cached here.
-const CACHE = 'gqa-shell-v2';   // change this number whenever you publish new files
+const CACHE = 'gqa-shell-v4';   // change this number whenever you publish new files
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon.svg', 'vendor/chart.umd.min.js'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
