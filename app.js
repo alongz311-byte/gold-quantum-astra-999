@@ -4,7 +4,7 @@ const DEFAULT_API = 'https://gold-quantum-astra-999.alongz311.workers.dev';   //
 
 // ------------------------------------------------------------------ language
 const TEXT = {
-  ms: { settings: 'Tetapan', session: 'Sesi', calcTitle: 'Kalkulator saiz lot', useSignal: 'Guna signal semasa', balance: 'Baki akaun', riskPct: 'Risiko (%)', leverage: 'Leverage 1:', manualLot: 'Lot manual (pilihan)', autoLot: 'Kosong = kira automatik', pipCalc: 'Kalkulator pip', specTitle: 'Spesifikasi kontrak broker', contract: 'Saiz kontrak', more: 'Lihat lagi', from: 'Dari', to: 'Hingga', pipsDay: 'Pips sehari', history: 'Sejarah signal',
+  ms: { sysTitle: "Pusat sistem", tStatus: "STATUS", tEvents: "NOTIFIKASI", tErrors: "RALAT", momentum: "Momentum", volShort: "Volatiliti", strength: "BUY %", conflict: "Timeframe bercanggah: {l}", aligned: "Semua sejajar", noConf: "Tiada percanggahan", overall: "Keseluruhan", liqTitle: "Struktur dan kecairan", lastStr: "Struktur terakhir", lastSweep: "Sweep terakhir", eff: "Kecekapan gerakan", effN: {"side":"MENDATAR","norm":"NORMAL","dir":"BERARAH"}, atrR: "ATR semasa / biasa", spAtr: "Spread / ATR", rangeP: "Kedudukan dalam julat", sessTitle: "Sesi pasaran (waktu Malaysia)", warnFor: "Amaran {d}", noWarn: "Tiada amaran", warnNote: "Amaran ialah maklumat sahaja. Ujian sejarah tidak membuktikan ia boleh menapis signal, jadi ia tidak mengubah signal.", mt4: "MT4 ke broker", bridge: "EA Bridge", api: "API", dbs: "Database Supabase", priceF: "Harga", lastSig: "Signal terakhir", lastRes: "Keputusan terakhir", lastTx: "Penghantaran terakhir", queue: "Barisan menunggu", err24: "Ralat API (24 jam)", dup24: "Signal pendua ditolak (24 jam)", key401: "Cubaan dengan key salah (24 jam)", unset: "Signal tamat tanpa keputusan", ago: "{t} lalu", never: "belum ada", noEvents: "Belum ada notifikasi", noEventsMsg: "Signal baharu, TP, SL dan BE akan disenaraikan di sini.", noErrors: "Tiada ralat direkodkan", noErrorsMsg: "Ralat aplikasi pada peranti ini akan disenaraikan di sini.", clear: "Kosongkan", oldApi: "Pelayan belum dinaik taraf. Sebahagian status belum tersedia.", upd: "Dikemas kini setiap 10 saat.", insTitle: "Risikan prestasi", few: "Hanya {n} signal selesai. Sekurang-kurangnya {m} diperlukan sebelum membuat kesimpulan.", expP: "Expectancy", expR: "Expectancy (R)", ci: "Julat 95%", runW: "Menang berturut", runL: "Kalah berturut", hold: "Purata tempoh", freq: "Signal sehari", noTp: "Tiada TP", reach: "Tahap TP dicapai", gSession: "Sesi", gRegime: "Keadaan pasaran", gSpread: "Spread (point)", gChecks: "Amaran", gWarning: "Jenis amaran", price: "Sekarang", settings: 'Tetapan', session: 'Sesi', calcTitle: 'Kalkulator saiz lot', useSignal: 'Guna signal semasa', balance: 'Baki akaun', riskPct: 'Risiko (%)', leverage: 'Leverage 1:', manualLot: 'Lot manual (pilihan)', autoLot: 'Kosong = kira automatik', pipCalc: 'Kalkulator pip', specTitle: 'Spesifikasi kontrak broker', contract: 'Saiz kontrak', more: 'Lihat lagi', from: 'Dari', to: 'Hingga', pipsDay: 'Pips sehari', history: 'Sejarah signal',
     disclaimer: 'Signal sahaja, tiada trade dibuka secara automatik. Skor kualiti ialah skor confluence strategi, bukan kebarangkalian menang. Dagangan emas berisiko tinggi dan prestasi lalu tidak menjamin keputusan akan datang.',
     apiUrl: 'URL API (Cloudflare Worker)', accessCode: 'Kod akses (jika ditetapkan)', saveTest: 'Simpan dan uji', notif: 'Notifikasi pelayar', notifNote: 'Notifikasi dihantar semasa aplikasi terbuka, termasuk di latar belakang. Untuk notifikasi apabila aplikasi ditutup, guna push MT4.',
     live: 'LIVE', delayed: 'TIADA TICK', bridgeOff: 'BRIDGE OFFLINE', offline: 'OFFLINE', notConn: 'BELUM SAMBUNG', apiErr: 'RALAT API', errBanner: 'Server tidak dapat dihubungi. Data terakhir pada {t} dipaparkan.', offBanner: 'Tiada internet. Data terakhir pada {t} dipaparkan.', loading: 'Memuatkan',
@@ -16,7 +16,7 @@ const TEXT = {
     mfe: 'Pergerakan terbaik (MFE)', mae: 'Pergerakan terburuk (MAE)', peak: 'Pips puncak', closeP: 'Harga tutup', closedAt: 'Ditutup', result: 'Keputusan', cond: 'Keadaan pasaran', breakdown: 'Pecahan skor', wait: 'Menunggu', ambNote: 'TP dan SL disentuh dalam candle yang sama dan urutannya tidak diketahui. Signal ini tidak dikira dalam statistik.',
     newsNo: 'Kalendar ekonomi belum disambung. Tetapkan NEWS_PROVIDER dan NEWS_API_KEY pada Worker.', newsNone: 'Tiada berita', actual: 'Sebenar', forecast: 'Ramalan', previous: 'Sebelum', usdOnly: 'USD sahaja', high: 'Tinggi', medium: 'Sederhana', low: 'Rendah', newsStale: 'Sumber berita gagal dikemas kini. Data terakhir dipaparkan.',
     saved: 'Bersambung. Database dan Bridge key sedia.', savedWarn: 'API dijumpai tetapi belum sedia: {m}', badUrl: 'URL mesti bermula dengan https://', cleared: 'URL dikosongkan.', notifOn: 'Aktifkan notifikasi', notifDenied: 'Notifikasi disekat dalam tetapan pelayar.', trendW: { BULLISH: 'BULLISH', BEARISH: 'BEARISH', NEUTRAL: 'NEUTRAL' }, sbk: { trend: 'Trend', structure: 'Struktur', momentum: 'Momentum', liquidity: 'Kecairan', support_resistance: 'Support/resistance', volume: 'Volume', volatility: 'Volatiliti' } },
-  en: { settings: 'Settings', session: 'Session', calcTitle: 'Lot size calculator', useSignal: 'Use current signal', balance: 'Account balance', riskPct: 'Risk (%)', leverage: 'Leverage 1:', manualLot: 'Manual lot (optional)', autoLot: 'Empty = calculated', pipCalc: 'Pip calculator', specTitle: 'Broker contract specification', contract: 'Contract size', more: 'Show more', from: 'From', to: 'To', pipsDay: 'Pips per day', history: 'Signal history',
+  en: { sysTitle: "System centre", tStatus: "STATUS", tEvents: "NOTIFICATIONS", tErrors: "ERRORS", momentum: "Momentum", volShort: "Volatility", strength: "BUY %", conflict: "Conflicting timeframes: {l}", aligned: "All aligned", noConf: "No conflict", overall: "Overall", liqTitle: "Structure and liquidity", lastStr: "Last structure", lastSweep: "Last sweep", eff: "Move efficiency", effN: {"side":"SIDEWAYS","norm":"NORMAL","dir":"DIRECTIONAL"}, atrR: "ATR now / usual", spAtr: "Spread / ATR", rangeP: "Position in range", sessTitle: "Market sessions (Malaysia time)", warnFor: "{d} warnings", noWarn: "No warnings", warnNote: "Warnings are information only. Historical tests did not prove that they can filter signals, so they never change a signal.", mt4: "MT4 to broker", bridge: "EA Bridge", api: "API", dbs: "Supabase database", priceF: "Price", lastSig: "Last signal", lastRes: "Last result", lastTx: "Last transmission", queue: "Waiting in queue", err24: "API errors (24 h)", dup24: "Duplicate signals refused (24 h)", key401: "Attempts with a wrong key (24 h)", unset: "Expired signals without a result", ago: "{t} ago", never: "none yet", noEvents: "No notifications yet", noEventsMsg: "New signals, TP, SL and BE will be listed here.", noErrors: "No errors recorded", noErrorsMsg: "App errors on this device will be listed here.", clear: "Clear", oldApi: "The server has not been upgraded yet. Some statuses are not available.", upd: "Updated every 10 seconds.", insTitle: "Performance intelligence", few: "Only {n} closed signals. At least {m} are needed before drawing conclusions.", expP: "Expectancy", expR: "Expectancy (R)", ci: "95% range", runW: "Wins in a row", runL: "Losses in a row", hold: "Average holding", freq: "Signals per day", noTp: "No TP", reach: "TP level reached", gSession: "Session", gRegime: "Market condition", gSpread: "Spread (points)", gChecks: "Warnings", gWarning: "Warning type", price: "Now", settings: 'Settings', session: 'Session', calcTitle: 'Lot size calculator', useSignal: 'Use current signal', balance: 'Account balance', riskPct: 'Risk (%)', leverage: 'Leverage 1:', manualLot: 'Manual lot (optional)', autoLot: 'Empty = calculated', pipCalc: 'Pip calculator', specTitle: 'Broker contract specification', contract: 'Contract size', more: 'Show more', from: 'From', to: 'To', pipsDay: 'Pips per day', history: 'Signal history',
     disclaimer: 'Signals only, no trade is ever opened automatically. The quality score is a strategy confluence score, not a win probability. Gold trading is high risk and past performance does not guarantee future results.',
     apiUrl: 'API URL (Cloudflare Worker)', accessCode: 'Access code (if set)', saveTest: 'Save and test', notif: 'Browser notifications', notifNote: 'Notifications arrive while the app is open, including in the background. For alerts with the app closed, use MT4 push.',
     live: 'LIVE', delayed: 'NO TICKS', bridgeOff: 'BRIDGE OFFLINE', offline: 'OFFLINE', notConn: 'NOT CONNECTED', apiErr: 'API ERROR', errBanner: 'The server cannot be reached. Showing the last data from {t}.', offBanner: 'No internet. Showing the last data from {t}.', loading: 'Loading',
@@ -51,6 +51,10 @@ const when = v => (v ? dt(v, { day: '2-digit', month: 'short', hour: '2-digit', 
 const dayKey = v => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(v));
 const addDays = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const dayText = (d, o) => new Intl.DateTimeFormat(loc(), { timeZone: 'UTC', ...o }).format(new Date(d + 'T00:00:00Z'));
+const WARN = [['SIDEWAYS', 'Pasaran mendatar', 'Sideways market'], ['MTF', 'Lawan timeframe besar', 'Against a higher timeframe'], ['LATE', 'Entry lewat', 'Late entry'], ['WEAK', 'Momentum lemah', 'Weak momentum'], ['SPIKE', 'Candle lonjakan', 'Spike candle'], ['FAKE', 'Breakout lemah', 'Weak breakout'], ['TRAP', 'Sweep lawan arah', 'Opposite sweep'], ['QUIET', 'Sesi perlahan', 'Quiet session'], ['SPREAD', 'SL dekat dengan spread', 'Stop close to spread']];   // bit order = QF_* in the indicator
+const warnName = w => (S.lang === 'ms' ? w[1] : w[2]);
+const warns = f => WARN.filter((_, i) => (f >> i) & 1);
+const span = s => (s < 90 ? Math.max(0, Math.round(s)) + ' s' : s < 5400 ? Math.round(s / 60) + ' min' : s < 172800 ? (s / 3600).toFixed(1) + ' h' : Math.round(s / 86400) + ' d');
 const TFS = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -60,11 +64,11 @@ async function api(path) {
   if (!S.api) throw new Fail('unset');
   if (!navigator.onLine && !/^http:\/\/(127|localhost)/.test(S.api)) throw new Fail('offline');
   let r;
-  try { r = await fetch(S.api + path, { headers: S.code ? { Authorization: 'Bearer ' + S.code } : {}, signal: AbortSignal.timeout(12000) }); } catch { throw new Fail(navigator.onLine ? 'server' : 'offline'); }
+  try { r = await fetch(S.api + path, { headers: S.code ? { Authorization: 'Bearer ' + S.code } : {}, signal: AbortSignal.timeout(12000) }); } catch { if (navigator.onLine) logError('NETWORK', path.split('?')[0]); throw new Fail(navigator.onLine ? 'server' : 'offline'); }
   if (r.status === 401) throw new Fail('auth');
   if (r.status === 429) throw new Fail('rate');
   const j = await r.json().catch(() => null);
-  if (!r.ok || !j || j.ok === false) throw new Fail('server');
+  if (!r.ok || !j || j.ok === false) { logError('API ' + r.status, path.split('?')[0]); throw new Fail('server'); }
   return j;
 }
 const q = o => '?' + Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
@@ -114,7 +118,7 @@ function drawMarket() {
   $('#live').className = 'live ' + c; $('#liveText').textContent = t(k);
   const b = $('#banner'), stale = k === 'offline' || (k === 'apiErr' && S.marketAt > 0);
   b.hidden = !stale; if (stale) b.textContent = t(k === 'offline' ? 'offBanner' : 'errBanner', { t: S.marketAt ? when(S.marketAt) : '-' });
-  drawIntel(); syncSpec();
+  drawIntel(); syncSpec(); if (S.page === 'signal' && S.latest) drawCurrent();
 }
 function sessionNow(d = new Date()) {   // UTC sessions, same rule as the MT4 indicator
   const m = d.getUTCHours() * 60 + d.getUTCMinutes(), l = m >= 420 && m < 960, n = m >= 750 && m < 1260;
@@ -130,7 +134,28 @@ function drawIntel() {
     : `<p class="mut">${esc(S.api ? t('noState', { tf: S.tf }) : t('needApiMsg'))}</p>`));
   const m = any?.mtf;
   $('#mtf').hidden = !m;
-  if (m) setHtml($('#mtf'), `<div class="head"><h2>${esc(t('mtf'))}</h2></div><div class="mtf">${TFS.map(f => { const x = m[f]; return `<div class="${f === S.tf ? 'on' : ''}"><small>${f}</small><b class="${!x?.ok ? 'mut' : x.trend > 0 ? 'up' : x.trend < 0 ? 'dn' : 'gold'}">${!x?.ok ? 'N/A' : x.trend > 0 ? 'BUY' : x.trend < 0 ? 'SELL' : 'MIX'}</b><div class="meter" style="padding:0"><i style="width:${x?.ok ? +x.buy : 50}%"></i></div><small>${x?.ok ? `${+x.buy}/${+x.sell}` : '-'}</small></div>`; }).join('')}</div>`);
+  if (m) drawMatrix(m);
+  drawLiq(st); drawSess();
+}
+function alignment(m) {   // closed candles only, as sent by the indicator
+  const ok = TFS.filter(f => m[f]?.ok), b = ok.filter(f => m[f].trend > 0), s = ok.filter(f => m[f].trend < 0), major = b.length >= s.length ? 1 : -1;
+  return { n: ok.length, buy: b.length, sell: s.length, conflict: b.length && s.length ? (major > 0 ? s : b) : [], overall: b.length >= 5 ? 'STRONG BUY' : s.length >= 5 ? 'STRONG SELL' : b.length && s.length ? 'CONFLICT' : b.length >= 3 ? 'BUY' : s.length >= 3 ? 'SELL' : 'NEUTRAL' };
+}
+function drawMatrix(m) {
+  const cell = (v, f) => (v === undefined || v === null ? ['-', 'n'] : f(v)), dir = v => (v > 0 ? ['BUY', 'u'] : v < 0 ? ['SELL', 'd'] : ['MIX', 'w']), a = alignment(m);
+  const rows = [['trend', x => cell(x.trend, dir)], ['structure', x => cell(x.structure, v => (v > 0 ? ['UP', 'u'] : v < 0 ? ['DN', 'd'] : ['-', 'n']))], ['momentum', x => cell(x.momentum, v => [{ 2: 'OB', 1: 'UP', 0: '-', '-1': 'DN', '-2': 'OS' }[v], Math.abs(v) === 2 ? 'w' : v > 0 ? 'u' : v < 0 ? 'd' : 'n'])], ['volShort', x => cell(x.vol, v => [['LOW', 'MID', 'HIGH'][v] ?? '-', v === 1 ? 'n' : 'w'])], ['strength', x => cell(x.buy, v => [String(+v), v >= 60 ? 'u' : v <= 40 ? 'd' : 'w'])]];
+  setHtml($('#mtf'), `<div class="head"><h2>${esc(t('mtf'))}</h2><b class="${/BUY/.test(a.overall) ? 'up' : /SELL/.test(a.overall) ? 'dn' : 'gold'}" id="overall">${a.overall}</b></div><div class="matrix"><span class="h"></span>${TFS.map(f => `<span class="h ${f === S.tf ? 'on' : ''}">${f}</span>`).join('')}${rows.map(([k, f]) => `<span class="l">${esc(t(k))}</span>` + TFS.map(tf => { const [x, c] = m[tf]?.ok ? f(m[tf]) : ['N/A', 'n']; return `<span class="${c}">${esc(x)}</span>`; }).join('')).join('')}</div><div class="sum"><span class="tag win">BUY ${a.buy}/6</span><span class="tag loss">SELL ${a.sell}/6</span><span class="tag ${a.conflict.length ? 'amb' : ''}">${esc(a.conflict.length ? t('conflict', { l: a.conflict.join(', ') }) : t(a.buy === 6 || a.sell === 6 ? 'aligned' : 'noConf'))}</span></div>`);
+}
+function drawLiq(st) {
+  const el = $('#liq'); el.hidden = !st || st.efficiency === undefined; if (el.hidden) return;
+  const kv = (k, v, c = '') => `<div><small>${esc(t(k))}</small><b class="${c}">${v}</b></div>`, ev = e => (e ? `${esc(e.kind)} ${e.dir > 0 ? 'BUY' : 'SELL'} ${fmt(e.price)}<small>${esc(when(e.time))}</small>` : '-'), e = st.efficiency, k = e < 0.2 ? 'side' : e > 0.5 ? 'dir' : 'norm', sp = st.atr > 0 && S.market ? (S.market.ask - S.market.bid) / st.atr * 100 : null;
+  const w = d => { const l = warns(d === 'BUY' ? st.flags_buy : st.flags_sell); return `<h3>${esc(t('warnFor', { d }))}</h3><div class="warns" style="margin:0">${l.length ? l.map(x => `<span>${esc(warnName(x))}</span>`).join('') : `<small class="mut">${esc(t('noWarn'))}</small>`}</div>`; };
+  setHtml(el, `<div class="head"><h2>${esc(t('liqTitle'))} ${S.tf}</h2></div><div class="kv">${kv('lastStr', ev(st.event), st.event ? (st.event.dir > 0 ? 'up' : 'dn') : '')}${kv('lastSweep', ev(st.sweep), st.sweep ? (st.sweep.dir > 0 ? 'up' : 'dn') : '')}${kv('eff', `${fmt(e)} ${esc(t('effN')[k])}`, k === 'side' ? 'gold' : '')}${kv('atrR', fmt(st.atr_ratio) + 'x')}${kv('spAtr', sp === null ? '-' : fmt(sp, 1) + '%')}</div>${st.range_pos >= 0 ? `<div class="rng"><i style="left:${+st.range_pos}%"></i></div><div class="ends"><span>DISCOUNT</span><b>${esc(t('rangeP'))} ${+st.range_pos}%</b><span>PREMIUM</span></div>` : ''}${w('BUY')}${w('SELL')}<p class="note">${esc(t('warnNote'))}</p>`);
+}
+function drawSess(d = new Date()) {   // UTC sessions drawn on a Malaysian clock (UTC+8, no daylight saving)
+  const X = [['ASIAN', 1380, 1860, '#6fd0ff'], ['LONDON', 420, 960, '#ecbe50'], ['NEW YORK', 750, 1260, '#14f0a4']], pc = v => (v / 14.4).toFixed(2), now = (d.getUTCHours() * 60 + d.getUTCMinutes() + 480) % 1440;
+  const bars = X.map(([n, a, b, c], r) => { const s = (a + 480) % 1440, len = b - a, put = (x, w, tx) => `<s style="left:${pc(x)}%;width:${pc(w)}%;top:${3 + r * 16}px;background:${c}33;color:${c}">${tx}</s>`; return s + len > 1440 ? put(s, 1440 - s, s > 1080 ? '' : n) + put(0, s + len - 1440, s > 1080 ? n : '') : put(s, len, n); }).join('');
+  setHtml($('#sess'), `<div class="head"><h2>${esc(t('sessTitle'))}</h2><b class="gold">${sessionNow(d)}</b></div><div class="day24">${bars}<u style="left:${pc(now)}%"></u></div><div class="ends" style="margin-top:4px"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>`);
 }
 
 // ------------------------------------------------------------------ chart maths (closed + forming candles as sent by MT4)
@@ -305,13 +330,20 @@ const code = s => (s.environment === 'sample' ? 'DEMO-' : 'GQA-') + s.id.slice(0
 const pending = s => s.status === 'ACTIVE' && !(s.is_active ?? Date.parse(s.expires_at) > Date.now());
 function tag(s) { const c = s.status === 'ACTIVE' ? (pending(s) ? 'amb' : 'act') : s.status === 'AMBIGUOUS' ? 'amb' : s.result_pips > 0 ? 'win' : s.result_pips < 0 ? 'loss' : ''; return `<span class="tag ${c}">${esc(pending(s) ? t('pending') : s.status)}</span>`; }
 function left(v) { const s = Math.max(0, Date.parse(v) - Date.now()) / 1000, h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return h ? `${h}h ${m}m` : `${m}m`; }
+function progress(s) {   // SL = 0, entry = 25, TP1 / TP2 / TP3 = 50 / 75 / 100, measured with the live closing price
+  const m = S.market, k = liveStatus()[1]; if (!m || k !== 'live' || m.source !== s.environment) return '';
+  const d = s.direction === 'BUY' ? 1 : -1, px = d > 0 ? +m.bid : +m.ask, L = [s.stop_loss, s.entry, s.tp1, s.tp2, s.tp3].map(Number); let p = 100;
+  for (let i = 0; i < 4; i++) if ((px - L[i + 1]) * d < 0) { p = Math.max(0, (i + (px - L[i]) / (L[i + 1] - L[i])) * 25); break; }
+  const pips = (px - L[1]) * d / s.pip_size;
+  return `<div class="prog" data-p="${p.toFixed(1)}"><i style="width:${p}%;background:${p >= 25 ? C.buy : C.sell}"></i>${[25, 50, 75].map(x => `<b style="left:${x}%"></b>`).join('')}</div><div class="ends"><span>SL</span><span>ENTRY</span><span>TP1</span><span>TP2</span><span>TP3</span></div><div class="foot" style="margin:6px 0 10px"><span>${esc(t('price'))} ${fmt(px)}</span><b class="${cls(pips)}">${signed(pips)} pips</b></div>`;
+}
 function sigCard(s) {
   const lv = [['Entry', s.entry, 'gold'], ['SL', s.stop_loss, 'dn'], ['TP1', s.tp1, 'up'], ['TP2', s.tp2, 'up'], ['TP3', s.tp3, 'up']];
-  const act = s.status === 'ACTIVE' && !pending(s);
+  const act = s.status === 'ACTIVE' && !pending(s), wl = warns(s.score_breakdown?.flags || 0);
   return `<div class="head" style="margin:0"><span class="badge ${s.direction}">${s.direction}</span><b>${esc(s.timeframe)}</b><span style="flex:1"></span>${tag(s)}</div>
     <div class="levels">${lv.map((l, i) => `<div><small>${l[0]}${i > 1 && s.tp_hit >= i - 1 ? ' &#10003;' : ''}</small><b class="${l[2]}">${fmt(l[1])}</b></div>`).join('')}</div>
-    <div class="score"><span class="mut">${esc(t('quality'))}</span><div class="bar"><i style="width:${+s.quality_score}%"></i></div><b>${+s.quality_score}/100</b></div>
-    <div class="foot"><span>${esc(t('issued'))} ${esc(when(s.generated_at))}</span><span>${esc(t('expiry'))} ${esc(when(s.expires_at))}${act ? ` (${esc(t('left', { t: left(s.expires_at) }))})` : ''}</span><span>${esc(t('trend'))} ${esc(s.market_trend)}</span><span>RR 1:${+s.risk_reward}</span>${s.result_pips === null ? '' : `<b class="${cls(s.result_pips)}">${signed(s.result_pips)} pips</b>`}</div>`;
+    ${act ? progress(s) : ''}<div class="score"><span class="mut">${esc(t('quality'))}</span><div class="bar"><i style="width:${+s.quality_score}%"></i></div><b>${+s.quality_score}/100</b></div>
+    <div class="foot"><span>${esc(t('issued'))} ${esc(when(s.generated_at))}</span><span>${esc(t('expiry'))} ${esc(when(s.expires_at))}${act ? ` (${esc(t('left', { t: left(s.expires_at) }))})` : ''}</span><span>${esc(t('trend'))} ${esc(s.market_trend)}</span><span>RR 1:${+s.risk_reward}</span>${s.result_pips === null ? '' : `<b class="${cls(s.result_pips)}">${signed(s.result_pips)} pips</b>`}</div>${wl.length ? `<div class="warns">${wl.map(x => `<span>${esc(warnName(x))}</span>`).join('')}</div>` : ''}`;
 }
 const FILTERS = { all: {}, BUY: { direction: 'BUY' }, SELL: { direction: 'SELL' }, active: { state: 'active' }, expired: { state: 'expired' }, closed: { state: 'closed' } };
 async function loadSignals(more) {
@@ -324,8 +356,11 @@ async function loadSignals(more) {
     S.latest = l.data; S.sigs = r.signals; S.sigTotal = r.total; drawSignals();
   } catch (e) { if (!S.sigs.length) { setHtml($('#current'), ''); setHtml(box, stateBox(e.kind || 'server')); } }
 }
-function drawSignals() {
+function drawCurrent() {
   setHtml($('#current'), ['buy', 'sell'].map(k => { const s = S.latest?.[k], D = k.toUpperCase(); return `<div class="card sig">${s ? sigCard(s) : `<span class="badge ${D}">${D}</span><p class="none">${esc(t('noActive', { d: D }))}</p>`}</div>`; }).join(''));
+}
+function drawSignals() {
+  drawCurrent();
   setHtml($('#sigList'), S.sigs.length ? S.sigs.map(row).join('') : stateBox('empty', t('none'), t('noneMsg')));
   $('#sigMore').hidden = S.sigs.length >= S.sigTotal || S.sigs.length >= 200;
 }
@@ -354,13 +389,13 @@ async function loadResults(more) {
   $('#rangeText').textContent = from === to ? dayText(from, { weekday: 'short', ...o }) : S.range === 'month' ? dayText(from, { month: 'long', year: 'numeric' }) : `${dayText(from, o)} - ${dayText(to, o)}`;
   $('#prev').hidden = $('#next').hidden = S.range === 'custom'; $('#next').disabled = to >= today; $('#custom').hidden = S.range !== 'custom';
   if (S.range === 'custom') { $('#d-from').value = from; $('#d-to').value = to; }
-  if (loadResults.key !== key) { loadResults.key = key; S.hist = []; S.perf = null; setHtml($('#hist'), skeleton(4)); $('#histMore').hidden = true; }
+  if (loadResults.key !== key) { loadResults.key = key; S.hist = []; S.perf = null; S.ins = null; $('#insights').hidden = true; setHtml($('#hist'), skeleton(4)); $('#histMore').hidden = true; }
   try {
     const n = more ? S.hist.length + 20 : Math.max(20, S.hist.length), cf = S.range === 'day' ? addDays(from, -6) : from;
     const [p, d, r] = await Promise.all([api('/api/performance' + q({ env: S.env, from, to })), api('/api/performance/daily' + q({ env: S.env, from: cf, to })), api('/api/signals' + q({ env: S.env, from, to, limit: Math.min(n, 200) }))]);
     if (loadResults.key !== key) return;
-    S.perf = p.data; S.days = d.data; S.hist = r.signals; S.histTotal = r.total; drawResults(cf, to, from);
-  } catch (e) { if (!S.perf) { setHtml($('#hero'), stateBox(e.kind || 'server')); for (const i of ['#perfTiles', '#perfMore', '#hist', '#daysList']) setHtml($(i), ''); $('#pipsTotal').textContent = ''; drawDays([], []); } }
+    S.perf = p.data; S.days = d.data; S.hist = r.signals; S.histTotal = r.total; drawResults(cf, to, from); loadInsights(key, from, to);
+  } catch (e) { if (!S.perf) { setHtml($('#hero'), stateBox(e.kind || 'server')); $('#insights').hidden = true; for (const i of ['#perfTiles', '#perfMore', '#hist', '#daysList']) setHtml($(i), ''); $('#pipsTotal').textContent = ''; drawDays([], []); } }
 }
 function drawResults(cf, to, from) {
   const o = S.perf.overall, h = $('#hero');
@@ -379,6 +414,18 @@ function drawResults(cf, to, from) {
   setHtml($('#perfMore'), `<div class="head"><h2>${esc(t('perf'))}</h2></div><div class="kv">${kv('TP1 / TP2 / TP3', `${o.tp1_hit} / ${o.tp2_hit} / ${o.tp3_hit}`, 'up')}${kv('pf', o.profit_factor === null ? '-' : fmt(o.profit_factor))}${kv('dd', fmt(o.max_drawdown_pips, 1) + ' pips')}${kv('avgP', signed(o.average_pips))}${kv('avgRR', o.average_risk_reward === null ? '-' : '1 : ' + fmt(o.average_risk_reward))}${kv('avgR', signed(o.average_r, 2))}${kv('exp', o.expired)}${kv('open', o.active)}${kv('amb', o.ambiguous)}</div>${rows.length ? `<table style="margin-top:14px"><tr><th>${esc(t('group'))}</th><th>${esc(t('nClosed'))}</th><th>${esc(t('winRate'))}</th><th>PF</th><th>Pips</th></tr>${rows.map(([n, x]) => `<tr><td>${n}</td><td>${x.closed}</td><td>${fmt(x.win_rate, 1)}%</td><td>${x.profit_factor === null ? '-' : fmt(x.profit_factor)}</td><td class="${cls(x.net_pips)}"><b>${signed(x.net_pips)}</b></td></tr>`).join('')}</table>` : ''}`);
   setHtml($('#hist'), S.hist.length ? S.hist.map(row).join('') : stateBox('empty', t('none'), t('noneMsg')));
   $('#histMore').hidden = S.hist.length >= S.histTotal || S.hist.length >= 200;
+}
+async function loadInsights(key, from, to) {   // separate request: an older server only hides this card
+  let d = null; try { d = (await api('/api/insights' + q({ env: S.env, from, to }))).data; } catch { /* hidden below */ }
+  if (loadResults.key !== key) return; S.ins = d; drawInsights();
+}
+function drawInsights() {
+  const d = S.ins, el = $('#insights'); el.hidden = !d || !d.closed; if (el.hidden) return;
+  const kv = (k, v, c = '') => `<div><small>${esc(t(k))}</small><b class="${c}">${v}</b></div>`, R = [['none', t('noTp'), '#93a3c8'], ['tp1', 'TP1', '#1e90ff'], ['tp2', 'TP2', '#ecbe50'], ['tp3', 'TP3', '#14f0a4']], g = d.groups, h = d.average_hold_minutes;
+  const name = (dim, k) => (dim === 'warning' ? warnName(WARN.find(w => w[0] === k) || [k, k, k]) : k);
+  const table = (dim, title) => (g[dim] ? `<table style="margin-top:14px"><tr><th>${esc(t(title))}</th><th>${esc(t('nClosed'))}</th><th>${esc(t('winRate'))}</th><th>R</th><th>Pips</th></tr>${g[dim].map(x => `<tr><td>${esc(name(dim, x.key))}</td><td>${x.closed}</td><td>${fmt(x.win_rate, 0)}%</td><td>${signed(x.average_r, 2)}</td><td class="${cls(x.net_pips)}"><b>${signed(x.net_pips)}</b></td></tr>`).join('')}</table>` : '');
+  setHtml(el, `<div class="head"><h2>${esc(t('insTitle'))}</h2></div>${d.sample_ok ? '' : `<div class="banner" id="few" style="margin:0 0 14px">${esc(t('few', { n: d.closed, m: d.minimum_sample }))}</div>`}<div class="kv">${kv('expP', signed(d.expectancy_pips) + ' pips', cls(d.expectancy_pips))}${kv('expR', signed(d.expectancy_r, 3), cls(d.expectancy_r))}${kv('ci', d.expectancy_r_low === null ? '-' : `${signed(d.expectancy_r_low, 2)} / ${signed(d.expectancy_r_high, 2)} R`)}${kv('runW', d.max_consecutive_wins, 'up')}${kv('runL', d.max_consecutive_losses, 'dn')}${kv('hold', h === null ? '-' : span(h * 60))}${kv('freq', fmt(d.signals_per_day))}</div>
+    <h3>${esc(t('reach'))}</h3><div class="dist">${R.map(([k, , c]) => (d.reached[k] ? `<i style="flex:${d.reached[k]};background:${c}"></i>` : '')).join('')}</div><div class="legend">${R.map(([k, n, c]) => `<span><i style="background:${c}"></i>${n} ${d.reached[k]} (${fmt(100 * d.reached[k] / d.closed, 0)}%)</span>`).join('')}</div>${table('session', 'gSession')}${table('regime', 'gRegime')}${table('spread', 'gSpread')}${table('checks', 'gChecks')}${table('warning', 'gWarning')}`);
 }
 let dayChart = null;
 function drawDays(days, vals, from) {
@@ -406,13 +453,14 @@ function drawNews() {
 
 // ------------------------------------------------------------------ notifications (one per event, remembered on this device)
 async function watch() {
-  if (!S.notif.on || !S.api || !('Notification' in window) || Notification.permission !== 'granted') return;
+  if (!S.api) return;
   let l; try { l = (await api('/api/signals' + q({ env: S.env, limit: 30 }))).signals; } catch { return; }
   const key = 'seen.' + S.env, seen = store.get(key, null), next = {};
   for (const s of l) {
     const was = seen?.[s.id]; next[s.id] = { st: s.status, tp: s.tp_hit };
     if (!seen) continue;                                           // first run: remember, do not flood
     const name = `XAUUSD ${s.timeframe} ${s.direction}`;
+    if (!was) record(s, name, s.status === 'ACTIVE' ? `Entry ${fmt(s.entry)}` : s.status); else if (s.tp_hit > was.tp) record(s, name, `TP${s.tp_hit} HIT`); else if (was.st === 'ACTIVE' && s.status !== 'ACTIVE') record(s, name, `${s.status} ${s.result_pips === null ? '' : signed(s.result_pips) + ' pips'}`);
     if (!was && s.is_active && S.notif[s.direction]) notify(s.id + 'n', name, `Entry ${fmt(s.entry)}  SL ${fmt(s.stop_loss)}  TP1 ${fmt(s.tp1)}  (${s.quality_score}/100)`);
     if (was && s.tp_hit > was.tp && S.notif.TP) notify(s.id + 'tp' + s.tp_hit, name, `TP${s.tp_hit} HIT`);
     if (was && was.st === 'ACTIVE' && s.status === 'SL' && S.notif.SL) notify(s.id + 'sl', name, `SL ${signed(s.result_pips)} pips`);
@@ -421,11 +469,49 @@ async function watch() {
   store.set(key, next);
 }
 async function notify(tagId, title, body) {
+  if (!S.notif.on || !('Notification' in window) || Notification.permission !== 'granted') return;
   const o = { body, tag: tagId, icon: 'icon.svg' };
   try { const reg = await navigator.serviceWorker?.getRegistration(); if (reg) await reg.showNotification(title, o); else new Notification(title, o); } catch { toast(title + ': ' + body); }
 }
 function drawNotifs() {
   $('#notifs').innerHTML = [['on', t('notifOn')], ['BUY', 'BUY'], ['SELL', 'SELL'], ['TP', 'Take profit'], ['SL', 'Stop loss'], ['BE', 'Break even']].map(([k, n]) => `<label><span>${esc(n)}</span><input type="checkbox" data-n="${k}" ${S.notif[k] ? 'checked' : ''}></label>`).join('');
+}
+
+// ------------------------------------------------------------------ system centre: status, notifications, errors
+function record(s, title, text) { const l = store.get('events', []); l.unshift({ at: Date.now(), id: s.id, env: s.environment, title, text }); store.set('events', l.slice(0, 50)); store.set('unread', store.get('unread', 0) + 1); drawUnread(); if ($('#system').open) drawSystem(); }
+function drawUnread() { const n = store.get('unread', 0), e = $('#unread'); e.hidden = !n; e.textContent = n > 9 ? '9+' : n; }
+function logError(kind, text) { const l = store.get('errors', []), m = String(text).slice(0, 160); if (l[0]?.kind === kind && l[0].text === m && Date.now() - l[0].at < 60000) return; l.unshift({ at: Date.now(), kind, text: m }); store.set('errors', l.slice(0, 30)); }
+// status rules: every line needs its own evidence, an open web page proves nothing
+function monitor(d, err) {
+  if (err) { const off = err === 'offline' ? 'DISCONNECTED' : err === 'unset' ? 'NOT CONNECTED' : 'ERROR'; return { api: off, dbs: 'NOT CONNECTED', bridge: 'NOT CONNECTED', mt4: 'NOT CONNECTED', priceF: 'NOT CONNECTED' }; }
+  const now = Date.parse(d.server_now) / 1000, age = v => (v ? now - Date.parse(v) / 1000 : Infinity), beat = age(d.bridge?.received_at), rec = age(d.market?.received_at), tick = d.market ? now - d.market.tick_time : Infinity;
+  const alive = Math.min(beat, rec) <= 150;
+  return { api: 'CONNECTED', dbs: 'CONNECTED', bridge: alive ? 'CONNECTED' : beat === Infinity && rec === Infinity ? 'NOT CONNECTED' : 'DISCONNECTED',
+    mt4: !alive ? 'NOT CONNECTED' : beat <= 150 ? (d.bridge.broker_connected ? 'CONNECTED' : 'DISCONNECTED') : tick <= 90 ? 'CONNECTED' : 'STALE DATA',
+    priceF: tick === Infinity ? 'NOT CONNECTED' : tick <= 90 && rec <= 150 ? 'CONNECTED' : 'STALE DATA' };
+}
+const Sys = { tab: 'tStatus', d: null, err: null, old: false };
+async function loadSystem() {
+  try { Sys.d = (await api('/api/status')).data; Sys.err = null; Sys.old = false; }
+  catch (e) {   // is it only this endpoint (older server), or everything?
+    Sys.err = e.kind || 'server';
+    if (Sys.err === 'server') try { const m = (await api('/api/market')).data; Sys.d = { server_now: m?.server_now || new Date().toISOString(), market: m && { received_at: m.received_at, tick_time: m.tick_time } }; Sys.err = null; Sys.old = true; } catch (x) { Sys.err = x.kind || 'server'; }
+  }
+  drawSystem();
+}
+function drawSystem() {
+  $('#sysTabs').innerHTML = ['tStatus', 'tEvents', 'tErrors'].map(k => `<button data-sys="${k}" class="${k === Sys.tab ? 'on' : ''}" style="font-size:12px">${esc(t(k))}</button>`).join('');
+  const el = $('#sysBody'), line = (k, small, right) => `<div class="mon"><span>${esc(k)}${small ? `<small>${esc(small)}</small>` : ''}</span>${right}</div>`;
+  if (Sys.tab !== 'tStatus') {
+    const ev = Sys.tab === 'tEvents', l = store.get(ev ? 'events' : 'errors', []); if (ev) { store.set('unread', 0); drawUnread(); }
+    return setHtml(el, l.length ? l.map(x => line(ev ? x.title : x.kind, `${when(x.at)}${ev ? ' - ' + String(x.env).toUpperCase() : ' - ' + x.text}`, ev ? `<b>${esc(x.text)}</b>` : '')).join('') + `<button class="ghost more" data-act="${ev ? 'clearEvents' : 'clearErrors'}">${esc(t('clear'))}</button>` : stateBox('empty', t(ev ? 'noEvents' : 'noErrors'), t(ev ? 'noEventsMsg' : 'noErrorsMsg')));
+  }
+  if (!Sys.d && !Sys.err) return setHtml(el, skeleton(4));
+  const d = Sys.err ? null : Sys.d, m = monitor(d, Sys.err), now = d && Date.parse(d.server_now), ago = v => (v ? t('ago', { t: span((now - Date.parse(v)) / 1000) }) : t('never')), b = d?.bridge, y = d?.day;
+  const col = { CONNECTED: 'win', 'STALE DATA': 'amb', 'NOT CONNECTED': '', DISCONNECTED: 'loss', ERROR: 'loss' }, st = (k, s) => line(t(k), s, `<span class="tag ${col[m[k]]}" data-mon="${k}">${m[k]}</span>`), num = (k, v, bad) => line(t(k), '', `<b class="${bad && v > 0 ? 'gold' : ''}">${v ?? '-'}</b>`);
+  const tx = d && [b?.received_at, d.market?.received_at].filter(Boolean).sort().at(-1);
+  setHtml(el, (Sys.old ? `<div class="banner" style="margin:0 0 8px">${esc(t('oldApi'))}</div>` : '') + st('mt4', '') + st('bridge', b ? `v${b.version}` : '') + st('priceF', d?.market ? ago(new Date(d.market.tick_time * 1000).toISOString()) : '') + st('api', S.api.replace('https://', '')) + st('dbs', '')
+    + (d ? line(t('lastTx'), '', `<b>${esc(ago(tx))}</b>`) : '') + (d && !Sys.old ? line(t('lastSig'), '', `<b>${esc(ago(d.last_signal_at))}</b>`) + line(t('lastRes'), '', `<b>${esc(ago(d.last_result_at))}</b>`) + num('queue', b?.queue, 1) + num('unset', d.unsettled, 1) + num('err24', y.errors, 1) + num('key401', y.refused_keys, 1) + num('dup24', y.duplicates) : '') + `<p class="note">${esc(t('upd'))}</p>`);
 }
 
 // ------------------------------------------------------------------ shell
@@ -466,6 +552,8 @@ function events() {
   document.addEventListener('click', e => {
     const b = e.target.closest('button,[data-close]'); if (e.target.tagName === 'DIALOG') return e.target.close(); if (!b) return; const d = b.dataset;
     if ('close' in d) b.closest('dialog').close();
+    if (d.act === 'system') { Sys.tab = 'tStatus'; $('#system').showModal(); drawSystem(); loadSystem(); }
+    if (d.sys) { Sys.tab = d.sys; drawSystem(); } if (d.act === 'clearEvents') { store.set('events', []); drawSystem(); } if (d.act === 'clearErrors') { store.set('errors', []); drawSystem(); }
     if (d.act === 'settings') openSettings(); if (d.act === 'retry') { loadMarket(); refresh(); }
     if (d.tf) { S.tf = d.tf; store.set('tf', d.tf); V.end = null; V.hover = null; S.chartSigs = []; chips(); drawIntel(); if (S.candles[d.tf]?.length) { prepare(); drawCharts(); } loadCandles(); }
     if (d.layer) { S.layers[d.layer] = !S.layers[d.layer]; store.set('layers', S.layers); chips(); drawCharts(); }
@@ -489,7 +577,9 @@ function events() {
 function every(ms, f, always) { setInterval(() => { if (always || !document.hidden) f(); }, ms); }
 if (typeof document !== 'undefined') {
   setTimeout(() => $('#intro')?.remove(), calm ? 0 : 2000);
-  language(); events(); go(); loadMarket().then(() => { const e = $('#f-entry'); if (!e.value && S.market) { e.value = S.market.ask; drawCalc(); } }); watch();
+  addEventListener('error', e => logError('APP', e.message)); addEventListener('unhandledrejection', e => logError('APP', e.reason?.message || e.reason));
+  language(); events(); drawUnread(); go(); loadMarket().then(() => { const e = $('#f-entry'); if (!e.value && S.market) { e.value = S.market.ask; drawCalc(); } }); watch();
+  every(10000, () => { if ($('#system').open && Sys.tab === 'tStatus') loadSystem(); });
   every(5000, loadMarket); every(15000, () => { if (S.page !== 'news' && S.page !== 'calc') refresh(); }); every(30000, watch, true); every(600000, () => { if (S.page === 'news') loadNews(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadMarket(); refresh(); } });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});

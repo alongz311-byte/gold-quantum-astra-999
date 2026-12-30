@@ -45,7 +45,7 @@
   <div><small>XAUUSD</small><strong id="price">--</strong></div>
   <div class="mini"><small>Spread</small><b id="spread">--</b></div>
   <div class="mini"><small data-i18n="session"></small><b id="session">--</b></div>
-  <span class="live" id="live"><i></i><span id="liveText">--</span></span>
+  <button class="live" id="live" data-act="system" data-i18n-label="sysTitle"><i></i><span id="liveText">--</span><em id="unread" hidden></em></button>
 </section>
 <div id="banner" class="banner" hidden></div>
 
@@ -62,6 +62,8 @@
     </div>
     <div class="card" id="intel"></div>
     <div class="card" id="mtf"></div>
+    <div class="card" id="liq" hidden></div>
+    <div class="card" id="sess"></div>
   </section>
 
   <section class="page" id="p-calc" aria-label="Calculator">
@@ -112,6 +114,7 @@
     <div class="card"><div class="head"><h2 data-i18n="pipsDay"></h2><b id="pipsTotal"></b></div><div class="plot bars"><canvas id="c-days"></canvas><div class="overlay" id="daysState"></div></div><div id="daysList"></div></div>
     <div class="tiles" id="perfTiles"></div>
     <div class="card" id="perfMore"></div>
+    <div class="card" id="insights" hidden></div>
     <h2 class="sec" data-i18n="history"></h2>
     <div id="hist"></div>
     <button class="ghost more" id="histMore" data-i18n="more" hidden></button>
@@ -134,6 +137,12 @@
 </nav>
 
 <dialog id="detail"><div class="sheet"><button class="close" data-close aria-label="Close">&times;</button><div id="detailBody"></div></div></dialog>
+
+<dialog id="system"><div class="sheet"><button class="close" data-close aria-label="Close">&times;</button>
+  <h2 data-i18n="sysTitle"></h2>
+  <div class="seg" id="sysTabs" role="group" style="margin-top:14px"></div>
+  <div id="sysBody" aria-live="polite"></div>
+</div></dialog>
 
 <dialog id="settings"><div class="sheet"><button class="close" data-close aria-label="Close">&times;</button>
   <h2 data-i18n="settings"></h2>
